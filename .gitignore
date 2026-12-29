@@ -1,0 +1,13 @@
+/build/
+/ocr-dependencies/build/
+/ocr-dependencies/.gradle/
+*.apk
+*.idsig
+*.jks
+*.keystore
+*.pass
+*.log
+__pycache__/
+local.properties
+.DS_Store
+Thumbs.db

@@ -1,0 +1,24 @@
+repositories {
+    google()
+    mavenCentral()
+}
+
+configurations {
+    bundledOcr {
+        canBeConsumed = false
+        canBeResolved = true
+        attributes {
+            attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME))
+        }
+    }
+}
+
+dependencies {
+    bundledOcr 'com.google.mlkit:text-recognition:16.0.1'
+}
+
+tasks.register('cacheOcrDependencies', Sync) {
+    from configurations.bundledOcr
+    into layout.projectDirectory.dir('../build/ocr-dependencies')
+    doLast { logger.lifecycle('OCR dependencies cached in SpendTap/build/ocr-dependencies') }
+}

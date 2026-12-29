@@ -1,0 +1,7 @@
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+ android:accessibilityEventTypes="typeViewScrolled|typeWindowContentChanged|typeWindowStateChanged"
+ android:accessibilityFeedbackType="feedbackGeneric"
+ android:packageNames="com.rapido.passenger,com.ubercab,com.application.zomato,in.swiggy.android"
+ android:accessibilityFlags="flagIncludeNotImportantViews"
+ android:notificationTimeout="250" android:description="@string/reader"
+ android:canRetrieveWindowContent="true" android:canTakeScreenshot="true"/>

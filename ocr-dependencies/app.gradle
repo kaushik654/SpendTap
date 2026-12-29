@@ -1,0 +1,52 @@
+plugins {
+    id 'com.android.application' version '8.13.2'
+}
+
+def localKeystore = file('../spendtap.jks')
+def localPassFile = file('../spendtap.pass')
+
+android {
+    namespace 'in.kaushik.spendtap'
+    compileSdk { version = release(36) { minorApiLevel = 1 } }
+
+    defaultConfig {
+        applicationId 'in.kaushik.spendtap'
+        minSdk 31
+        targetSdk 36
+        versionCode 12
+        versionName '2.0'
+    }
+
+    sourceSets.main {
+        manifest.srcFile '../AndroidManifest.xml'
+        java.srcDirs = ['../src']
+        res.srcDirs = ['../res']
+        assets.srcDirs = ['../assets']
+    }
+
+    signingConfigs {
+        if (localKeystore.exists() && localPassFile.exists()) {
+            local {
+                storeFile localKeystore
+                storePassword localPassFile.getText('US-ASCII').trim()
+                keyAlias 'spendtap'
+                keyPassword storePassword
+            }
+        }
+    }
+
+    buildTypes.release {
+        if (localKeystore.exists() && localPassFile.exists()) {
+            signingConfig signingConfigs.local
+        }
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
+}
