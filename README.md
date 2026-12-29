@@ -104,6 +104,14 @@ Download `SpendTap.apk` from the **Releases** tab on GitHub (APKs are kept out o
 2. Open **Scan → Open Accessibility settings** and enable **SpendTap history reader** under Installed apps.
 3. Pick an app, open its history screen (`My Rides`, `Activity`, `Your Orders`, or `Orders`), tap **Start here**, scroll, and tap **Review**.
 
+## Contributing
+
+SpendTap is open for any contributions! Whether it's bug fixes, support for more apps, parser improvements, UI tweaks, documentation updates, or new ideas, feel free to open an issue or submit a pull request.
+
+## Special Thanks
+
+Special thanks to **Udit**, **Harsh**, **Bipin**, and **Virendra**.
+
 ## Author
 
 Built by [@kaushik654](https://github.com/kaushik654).
